@@ -134,32 +134,28 @@ export default function Dashboard() {
             <CardTitle className="text-xl">Журнал посещаемости</CardTitle>
           </CardHeader>
           <CardContent className="p-6">
-            <div className="flex flex-col md:flex-row gap-4 mb-6">
-              <div className="flex-1">
-                <Input
-                  placeholder="Поиск по ФИО..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full"
-                />
-              </div>
-              <div className="flex gap-2 flex-wrap">
+            <div className="space-y-4 mb-6">
+              <Input
+                placeholder="Поиск по ФИО..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full"
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Select
                   value={filterClass}
                   onValueChange={setFilterClass}
                   options={classOptions}
-                  className="w-[180px]"
                 />
                 <Select
                   value={filterAction}
                   onValueChange={setFilterAction}
                   options={actionOptions}
-                  className="w-[180px]"
                 />
               </div>
             </div>
 
-            <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
+            <div className="hidden md:block overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
               <table className="w-full">
                 <thead className="bg-gray-50 dark:bg-gray-900/50">
                   <tr>
@@ -236,6 +232,72 @@ export default function Dashboard() {
                   )}
                 </tbody>
               </table>
+            </div>
+
+            <div className="md:hidden space-y-3">
+              {filteredData.length > 0 ? (
+                filteredData.map((record) => (
+                  <div
+                    key={record.id}
+                    className="rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-950 p-4 space-y-3"
+                  >
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <p className="text-sm font-medium text-gray-900 dark:text-white">
+                          {record.fullName}
+                        </p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                          Класс {record.class}
+                        </p>
+                      </div>
+                      <span
+                        className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold ${getActionColor(
+                          record.action
+                        )}`}
+                      >
+                        {record.action}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1.5 text-xs text-gray-600 dark:text-gray-400">
+                      <svg
+                        className="w-4 h-4"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                        />
+                      </svg>
+                      {record.date}
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <div className="flex flex-col items-center gap-3 py-12 text-center">
+                  <div className="text-gray-400 dark:text-gray-600">
+                    <svg
+                      className="w-12 h-12"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={1.5}
+                        d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                      />
+                    </svg>
+                  </div>
+                  <p className="text-sm text-gray-500 dark:text-gray-500">
+                    Записи не найдены
+                  </p>
+                </div>
+              )}
             </div>
 
             <div className="mt-4 flex items-center justify-between text-sm text-gray-600 dark:text-gray-400">
