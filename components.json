@@ -13,8 +13,8 @@
   "aliases": {
     "components": "@/components",
     "utils": "@/lib/utils",
-    "ui": "@/components/ui",
-    "lib": "@/lib",
+    "ui": "@/src/shared/ui",
+    "lib": "@/src/shared/lib",
     "hooks": "@/hooks"
   },
   "iconLibrary": "lucide"

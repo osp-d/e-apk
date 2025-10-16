@@ -1,5 +1,4 @@
 import { Card, CardContent } from '@/src/shared/ui/card';
-import { CheckCircle2 } from 'lucide-react';
 import { ScrollAnimation } from '@/src/app/(landing)/{components}/ScrollAnimation';
 import BilimlandLogo from '@/public/logos/bilimland-logo.png';
 import EgovLogo from '@/public/logos/egov-logo.png';
