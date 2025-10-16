@@ -12,7 +12,7 @@ export function Footer() {
                   E
                 </span>
               </div>
-              <span className='text-xl font-bold'>E-APC</span>
+              <span className='text-xl font-bold'>E-APK</span>
             </div>
 
             <nav className='flex flex-wrap justify-center gap-6'>
@@ -51,7 +51,7 @@ export function Footer() {
 
           <div className='border-t pt-8 text-center'>
             <p className='mb-2 text-sm text-muted-foreground'>
-              © E-APC, 2025. Все права защищены.
+              © E-APK, 2025. Все права защищены.
             </p>
             <p className='mb-2 text-sm text-muted-foreground'>
               Обработка данных осуществляется с соблюдением требований ИБ.
