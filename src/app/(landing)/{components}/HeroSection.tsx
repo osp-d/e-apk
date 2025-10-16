@@ -6,8 +6,8 @@ import { motion } from 'framer-motion';
 
 export function HeroSection() {
   return (
-    <section className='relative flex overflow-hidden '>
-      <div className='container min-w-full px-4 z-30 relative bg-black/75 py-20 md:py-32 text-white'>
+    <section className='relative min-h-screen flex overflow-hidden'>
+      <div className='container flex min-w-full items-center px-4 z-30 relative bg-black/75 py-20 md:py-32 text-white'>
         <div className='mx-auto max-w-4xl text-center'>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}

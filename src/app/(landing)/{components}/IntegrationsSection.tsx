@@ -59,18 +59,23 @@ export function IntegrationsSection() {
               <ScrollAnimation key={integration.name} delay={index * 0.1}>
                 <Card className='h-full'>
                   <CardContent className='p-6 mb-2 flex items-start gap-4'>
-                    <Image
-                      src={integration.logo}
-                      alt='company logo'
-                      className='mt-1 size-10 shrink-0 rounded-full'
-                    />
+                    <a href={`https://${integration.url}`}>
+                      <Image
+                        src={integration.logo}
+                        alt='company logo'
+                        className='mt-1 size-10 shrink-0 rounded-full'
+                      />
+                    </a>
 
                     <div className='flex flex-col gap-2'>
                       <div>
                         <h3 className='font-bold'>{integration.name}</h3>
-                        <p className='text-sm text-muted-foreground'>
+                        <a
+                          className='text-sm text-muted-foreground'
+                          href={`https://${integration.url}`}
+                        >
                           ({integration.url})
-                        </p>
+                        </a>
                       </div>
 
                       <p className='text-sm text-muted-foreground'>

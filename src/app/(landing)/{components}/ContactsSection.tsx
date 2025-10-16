@@ -125,7 +125,7 @@ export function ContactsSection() {
                         href={site.url}
                         target='_blank'
                         rel='noopener noreferrer'
-                        className={`flex flex-col rounded-xl border-2 p-5 transition-all hover:shadow-md group ${site.color}`}
+                        className={`flex flex-col rounded-xl border-2 p-5 transition-all hover:shadow-md h-full group ${site.color}`}
                       >
                         <div className='flex items-start justify-between mb-3'>
                           <Globe className='h-5 w-5 text-primary' />
